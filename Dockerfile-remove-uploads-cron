@@ -7,11 +7,15 @@ RUN apt-get update && \
     dpkg-reconfigure -f noninteractive tzdata
 
 # Install cron
-RUN apt-get update && apt-get -y install cron
+RUN apt-get update && apt-get -y install cron && rm -rf /var/lib/apt/lists/*
 
-    
+COPY --from=docker:24-cli /usr/local/bin/docker /usr/local/bin/docker
+
+
 # Set the working directory
 WORKDIR /app
+
+COPY --chmod=0755 prune-docker-cache.sh /app/prune-docker-cache.sh
 
 # Copy the cron file to the container
 COPY remove-uploads-cron /etc/cron.d/cronfile

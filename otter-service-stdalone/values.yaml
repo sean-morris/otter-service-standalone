@@ -29,6 +29,9 @@ otter_srv_remove_uploads_cron:
       mountPath: /opt
     - name: tmp-volume
       mountPath: /tmp
+    - name: docker-cache-volume
+      mountPath: /docker-cache
+      readOnly: true
 
 otter_srv_stdalone:
   name: otter-srv-stdalone
