@@ -1,2 +1,3 @@
 
-0 2 * * * find /tmp/uploads -mindepth 1 -mtime 1 >> /tmp/removed-files-uploads.log 2>&1; find /tmp/uploads -mindepth 1  -mtime 1 -delete > /dev/null 2>&1;
+0 2 * * * find /tmp/uploads -mindepth 1 -mtime +0 >> /tmp/removed-files-uploads.log 2>&1; find /tmp/uploads -mindepth 1 -mtime +0 -delete > /dev/null 2>&1;
+30 2 * * * DOCKER_HOST=tcp://localhost:2375 /app/prune-docker-cache.sh >> /tmp/prune-docker-cache.log 2>&1
